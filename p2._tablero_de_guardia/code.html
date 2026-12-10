@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2. Tablero de Guardia — Cuerpo de Bomberos de Santa Elena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-crimson': '#B9251C',
+        'brand-blush': '#FEF2F2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'light-primary': '#B9251C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEE2E2',
+        'light-on-primary-container': '#7F1D1D',
+        'light-secondary': '#3F3F46',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#18181B',
+        'light-tertiary': '#004A85',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0F2FE',
+        'light-on-tertiary-container': '#00315C',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#18181B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F1F3F5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F1F3F5',
+        'light-surface-container-high': '#E4E4E7',
+        'light-surface-container-highest': '#D4D4D8',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#F4F4F5',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#F4F4F5',
+        'light-inverse-primary': '#FCA5A5',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FCA5A5',
+        'dark-on-primary': '#7F1D1D',
+        'dark-primary-container': '#B9251C',
+        'dark-on-primary-container': '#FEE2E2',
+        'dark-secondary': '#D4D4D8',
+        'dark-on-secondary': '#27272A',
+        'dark-secondary-container': '#3F3F46',
+        'dark-on-secondary-container': '#F4F4F5',
+        'dark-tertiary': '#93C5FD',
+        'dark-on-tertiary': '#1E3A8A',
+        'dark-tertiary-container': '#1E40AF',
+        'dark-on-tertiary-container': '#DBEAFE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#121316',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#18191D',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#0F1012',
+        'dark-surface-container-low': '#18191D',
+        'dark-surface-container': '#202227',
+        'dark-surface-container-high': '#2A2D34',
+        'dark-surface-container-highest': '#353841',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#27272A',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#3F3F46',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#B9251C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- App Shell Sidebar -->
+    <aside class="w-60 shrink-0 bg-light-surface-dim border-r border-light-outline-variant min-h-[1024px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-gutter-xs">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">Cuerpo de Bomberos</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">de Santa Elena</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-gutter-xs">
+          <a href="../informes_y_estad_sticas/code.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md">grid_view</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../p1._registro_de_emergencia/code.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md">add_alert</span>
+            <span data-design-text-token="label-lg">Registro de Emergencia</span>
+          </a>
+          <a href="../p2._tablero_de_guardia/code.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md">groups</span>
+            <span data-design-text-token="label-lg">Tablero de Guardia</span>
+          </a>
+          <a href="../p3._despacho_de_emergencia/code.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md">local_shipping</span>
+            <span data-design-text-token="label-lg">Despacho</span>
+          </a>
+          <a href="../consulta_de_emergencias_en_mapa/code.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md">map</span>
+            <span data-design-text-token="label-lg">Mapa de Emergencias</span>
+          </a>
+          <a href="../administraci_n_de_cat_logos/code.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md">settings</span>
+            <span data-design-text-token="label-lg">Catálogos</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-light-outline-variant">
+        <a href="../acceso_al_sistema/code.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-primary hover:bg-light-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md">logout</span>
+          <span data-design-text-token="label-lg">Cerrar Sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-16 bg-light-surface border-b border-light-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm">P2 · INSPECTOR DE BRIGADA</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Control de personal y disponibilidad vehicular por compañía</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <button type="button" aria-label="Notificaciones" class="relative p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary"></span>
+          </button>
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md">person</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Insp. Luis Paredes</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Inspectoría General</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Title + Edit Button -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Tablero de guardia</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Estado operativo del personal asignado y flota de respuesta en la jornada activa.</p>
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-error">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-lg">Editar guardia de la jornada</span>
+          </button>
+        </div>
+
+        <!-- Shift Selector + Company Filter + Top Summary -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-7 bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">FECHA DE JORNADA</span>
+              <input type="date" value="2026-12-10" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">TURNO</span>
+              <select class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option>Turno Diurno (06:00 – 18:00)</option>
+                <option>Turno Nocturno (18:00 – 06:00)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">COMPAÑÍA</span>
+              <select class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option>Todas las compañías (4)</option>
+                <option>Cía. No. 1 Santa Elena</option>
+                <option>Cía. No. 2 La Libertad</option>
+                <option>Cía. No. 3 Salinas</option>
+                <option>Cía. No. 4 Ballenita</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-lg">
+            <article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div>
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-light-on-surface-variant">PERSONAL DE GUARDIA</span>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-gutter-xs">24</p>
+              </div>
+              <span class="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg">groups</span>
+              </span>
+            </article>
+            <article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div>
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-light-on-surface-variant">UNIDADES DISPONIBLES</span>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums mt-gutter-xs">7 / 10</p>
+              </div>
+              <span class="w-10 h-10 rounded bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg">local_shipping</span>
+              </span>
+            </article>
+          </div>
+        </section>
+
+        <!-- Company Cards Grid -->
+        <section class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Company 1 -->
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Compañía No. 1 — Estación Central Santa Elena</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">7 efectivos de guardia · 3 unidades</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm uppercase">OPERATIVA</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">PERSONAL DE GUARDIA</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">SE-104</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-light-on-surface">Cabo J. Méndez</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-high text-light-on-surface font-label text-label-sm">Bombero</span>
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-info-container text-on-info-container font-label text-label-sm">Chofer</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">SE-112</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-light-on-surface">Bmb. A. Torres</span>
+                  </div>
+                  <span class="px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-high text-light-on-surface font-label text-label-sm">Bombero</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">SE-119</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-light-on-surface">Bmb. R. Chávez</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Paramédico</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">SE-125</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-light-on-surface">Subt. M. Suárez</span>
+                  </div>
+                  <span class="px-gutter-xs py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Jefe Guardia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">UNIDADES ASIGNADAS</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <div class="p-gutter-md rounded border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">B-01</span>
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Disponible</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Autobomba</span>
+                </div>
+                <div class="p-gutter-md rounded border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">AMB-02</span>
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">En servicio</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ambulancia</span>
+                </div>
+                <div class="p-gutter-md rounded border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">B-03</span>
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Fuera de servicio</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tanquero</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Company 2 -->
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Compañía No. 2 — Subestación La Libertad</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6 efectivos de guardia · 3 unidades</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm uppercase">OPERATIVA</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">PERSONAL DE GUARDIA</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">LL-201</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-light-on-surface">Sgto. D. Reyes</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-high text-light-on-surface font-label text-label-sm">Bombero</span>
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-info-container text-on-info-container font-label text-label-sm">Chofer</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">LL-208</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-light-on-surface">Bmb. K. Orrala</span>
+                  </div>
+                  <span class="px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-high text-light-on-surface font-label text-label-sm">Rescatista</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">LL-214</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-light-on-surface">Bmb. E. Quinde</span>
+                  </div>
+                  <span class="px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-high text-light-on-surface font-label text-label-sm">Bombero</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">LL-220</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-light-on-surface">Bmb. P. Salinas</span>
+                  </div>
+                  <span class="px-gutter-xs py-gutter-xs rounded-sm bg-info-container text-on-info-container font-label text-label-sm">Chofer</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">UNIDADES ASIGNADAS</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <div class="p-gutter-md rounded border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">R-03</span>
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Disponible</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Rescate</span>
+                </div>
+                <div class="p-gutter-md rounded border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">B-04</span>
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Disponible</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Autobomba</span>
+                </div>
+                <div class="p-gutter-md rounded border border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">A-05</span>
+                    <span class="px-gutter-xs py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">En servicio</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Escala</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
